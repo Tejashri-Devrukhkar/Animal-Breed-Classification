@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cattle Breed Classifier</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: #f6f3ec;
+      color: #1d2420;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(120deg, rgba(31, 68, 58, .92), rgba(84, 105, 73, .76)),
+        url("https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=1600&q=80");
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #f1b84b;
+      color: #1f2b24;
+      font-size: 21px;
+    }
+
+    .status {
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(280px, .84fr) minmax(0, 1.16fr);
+      min-height: 650px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .95);
+      box-shadow: 0 24px 60px rgba(14, 25, 19, .24);
+    }
+
+    .intro {
+      padding: 34px;
+      background: #223d34;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 10px;
+      color: #d7b45b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 480px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+      color: #d9e2dc;
+      line-height: 1.6;
+    }
+
+    .feature-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature {
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .workspace {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      background: #fbfaf7;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .hint {
+      color: #657268;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #e1ddd2;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cbc7ba;
+      border-radius: 6px;
+      background: #faf8f2;
+      color: #29352f;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0 20px;
+      background: #c8782c;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a96123;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+    }
+
+    .preview {
+      min-height: 365px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px dashed #bdb6a6;
+      border-radius: 8px;
+      background: #f0eee7;
+      color: #716b61;
+      text-align: center;
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      display: block;
+      background: #ece8dd;
+    }
+
+    .side {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .metric {
+      padding: 16px;
+      border: 1px solid #e1ddd2;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      color: #26382f;
+      font-size: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .shell,
+      .content,
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .intro {
+        padding: 26px;
+      }
+
+      .workspace {
+        padding: 22px;
+      }
+
+      .preview {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      main {
+        width: min(100% - 20px, 1120px);
+        padding: 16px 0;
+      }
+
+      .topbar {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .status {
+        white-space: normal;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">C</span><span>Cattle AI Studio</span></div>
+      <div class="status">Local model prediction</div>
+    </div>
+
+    <section class="shell">
+      <aside class="intro">
+        <div>
+          <span class="eyebrow">Computer vision for livestock</span>
+          <h1>Identify cattle breeds from a single image.</h1>
+          <p>Upload a clear JPG or PNG photo and the saved EfficientNet model will return the most likely breed with confidence.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature"><strong>Fast upload flow</strong><p>Select an image, preview it, and run prediction from one screen.</p></div>
+          <div class="feature"><strong>Local inference</strong><p>The app uses the model file included in this project folder.</p></div>
+          <div class="feature"><strong>Research ready</strong><p>Useful for agriculture, livestock records, and student ML demos.</p></div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <div>
+          <h2>Breed Prediction</h2>
+          <p class="hint">Use a front or side view cattle image for better results.</p>
+        </div>
+        <form action="http://127.0.0.1:8000/predict" method="post" enctype="multipart/form-data">
+          <input id="imageInput" name="image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+          <button type="submit">Predict Breed</button>
+        </form>
+        <div class="content">
+          <div id="preview" class="preview">No image selected</div>
+          <div class="side">
+            <div class="metric"><span class="eyebrow">Status</span><strong>Ready</strong><p class="hint">Upload an image to see the predicted breed and confidence score.</p></div>
+            <div class="metric"><span class="eyebrow">Input</span><strong>224 x 224</strong><p class="hint">Images are resized before prediction.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) {
+        preview.textContent = "No image selected";
+        return;
+      }
+
+      const imageUrl = URL.createObjectURL(file);
+      preview.innerHTML = "";
+
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = "Selected cattle image preview";
+      image.onload = () => URL.revokeObjectURL(imageUrl);
+      preview.appendChild(image);
+    });
+  </script>
+</body>
+</html>
