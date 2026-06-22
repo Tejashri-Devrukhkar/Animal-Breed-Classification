@@ -1,31 +1,131 @@
-# 🐄🔍 Cattle Breed Classification System 🚀 | Computer Vision + Deep Learning Project
+# 🐄🔍 Cattle Breed Prediction System 🚀 | Computer Vision + Deep Learning Project
 
-<img width="1280" height="720" alt="SQL_Thumbnail (32)" src="https://github.com/user-attachments/assets/9d2dd8ee-7f67-44c3-a450-9bbcd232d785" />
+A Computer Vision and Deep Learning project that identifies cattle breeds from a single image using a trained EfficientNet model. Users can upload a cattle image through a simple web interface and receive the predicted breed along with confidence scores.
 
-🚀 Learn how I built a Cattle Breed Classifier using Python, TensorFlow & Deep Learning. Identify breeds like Alambadi, Amritmahal, Ayrshire, Banni, and more directly from cattle images with AI + GUI. 🐄🤖
+<img width="1496" height="909" alt="image" src="https://github.com/user-attachments/assets/2e7dfc11-6fe3-4562-984c-692d6283228f" />
 
-💡 Ever wondered if Artificial Intelligence can help farmers, researchers, and veterinarians identify cattle breeds faster?
-In this video, I’ll show you how I built a Cattle Breed Classifier using Python, TensorFlow, and Deep Learning — a complete end-to-end AI project for agriculture & livestock management. 🐮📊
+## 🚀 Features
 
-We’ll go step by step:
-✅ Loading and preprocessing cattle images
-✅ Training a Deep Learning model with EfficientNetV2B0
-✅ Building a classifier for multiple cattle breeds 🐄
-✅ Creating a GUI with Tkinter for easy image upload & prediction
-✅ Displaying results with breed name & confidence percentage 🎯
+- 📸 Upload cattle images (JPG, PNG)
+- 🤖 Deep Learning-based breed prediction
+- ⚡ Fast and user-friendly web interface
+- 📊 Confidence score for predictions
+- 🖼️ Image preview before prediction
+- 🐄 Supports multiple cattle breeds
+- 💻 Local inference using trained model
 
-This is a full End-to-End Machine Learning Project — perfect for students, beginners, or anyone who wants to add an AI + Agriculture + Computer Vision project to their portfolio. 🌱
+---
 
-✨ By the end, you’ll learn how to:
-• Prepare and organize a cattle image dataset
-• Train & test a Deep Learning breed classifier
-• Build a user-friendly GUI for predictions
-• Apply AI in agriculture & livestock research
+## 🛠️ Tech Stack
 
-📌 Technologies Used: Python, TensorFlow, Keras, OpenCV, Tkinter, NumPy
+- Python
+- TensorFlow / Keras
+- EfficientNet
+- NumPy
+- OpenCV
+- Streamlit
+- HTML, CSS, JavaScript
 
-💬 If you’re starting in AI/ML, this tutorial shows how to turn an idea into a working real-world agricultural AI application.
+---
 
-🔔 Subscribe for more AI, ML, and Python projects: @SouvikChai
+## 📂 Project Structure
 
-📢 Share this project with friends who love AI in Agriculture & Computer Vision! 🌾
+```text
+Animal-Breed-Classification/
+│
+├── data/                  # Dataset and preprocessing files
+├── train.py               # Model training script
+├── web_app.py             # Web application
+├── chatbot.py             # Assistant module
+├── index.html             # Frontend interface
+├── README.md
+│
+└── model/                 # Trained model files
+```
+
+---
+
+## 📸 Application Preview
+
+The system allows users to:
+
+1. Upload a cattle image.
+2. Preview the selected image.
+3. Click **Predict Breed**.
+4. View the predicted breed and confidence score.
+
+---
+
+## 🧠 Model Information
+
+The classification model is built using:
+
+- EfficientNet Architecture
+- Transfer Learning
+- Image Size: **224 × 224**
+- TensorFlow/Keras Framework
+
+The model was trained on labeled cattle breed images and optimized for accurate breed recognition.
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/yourusername/Animal-Breed-Classification.git
+cd Animal-Breed-Classification
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run Application
+
+```bash
+python web_app.py
+```
+
+or
+
+```bash
+python app.py
+```
+
+---
+
+## 📊 Use Cases
+
+- Livestock Management
+- Agricultural Research
+- Breed Documentation
+- Educational Deep Learning Projects
+- Computer Vision Demonstrations
+
+---
+
+## 🎯 Future Improvements
+
+- Mobile-friendly interface
+- More cattle breeds
+- Cloud deployment
+- Real-time camera prediction
+- Disease detection integration
+
+---
+
+## 👩‍💻 Author
+
+**Tejashri Devrukhkar**
+
+B.Tech in Artificial Intelligence & Data Science
+
+GitHub: https://github.com/Tejashri-Devrukhkar
+
+---
+
+This project is developed for educational and research purposes.
